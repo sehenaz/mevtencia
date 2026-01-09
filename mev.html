@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEVTENCIA - Camera Access</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+
+        .header {
+            background-color: #3f51b5;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: calc(100vh - 60px);
+            padding: 20px;
+        }
+
+        .camera-card {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 50px 60px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .camera-icon {
+            margin-bottom: 25px;
+        }
+
+        .camera-icon svg {
+            width: 80px;
+            height: 80px;
+            stroke: #3f51b5;
+            stroke-width: 2;
+            fill: none;
+        }
+
+        .camera-card h2 {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .camera-card p {
+            color: #666;
+            font-size: 16px;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .video-container {
+            display: none;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .video-container.active {
+            display: block;
+        }
+
+        #video {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 8px;
+            background: #000;
+        }
+
+        #canvas {
+            display: none;
+        }
+
+        .captured-image {
+            display: none;
+            margin: 20px 0;
+        }
+
+        .captured-image.active {
+            display: block;
+        }
+
+        .captured-image img {
+            width: 100%;
+            max-width: 480px;
+            border-radius: 8px;
+            border: 2px solid #3f51b5;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .btn {
+            background-color: #3f51b5;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #303f9f;
+        }
+
+        .btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: #607d8b;
+        }
+
+        .btn-secondary:hover {
+            background-color: #455a64;
+        }
+
+        .btn-success {
+            background-color: #4caf50;
+        }
+
+        .btn-success:hover {
+            background-color: #45a049;
+        }
+
+        .watermark {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            color: #ccc;
+            font-size: 14px;
+            text-align: right;
+        }
+
+        .watermark div:first-child {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .status-message {
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 4px;
+            display: none;
+        }
+
+        .status-message.success {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+        }
+
+        .status-message.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            .camera-card {
+                padding: 40px 30px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">MEVTENCIA</div>
+        <nav class="nav-links">
+            <a href="mev.html">Employee Login</a>
+            <a href="adminLogin.html">Admin Login</a>
+            <a href="#profile">Profile</a>
+            <a href="#holidays">Holidays</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <div class="camera-card">
+            <div class="camera-icon" id="cameraIcon">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="9" cy="6" r="3"/>
+                    <circle cx="15" cy="6" r="3"/>
+                    <path d="M4 18c0-2.5 2-4 5-4s5 1.5 5 4"/>
+                    <path d="M10 18c0-2.5 2-4 5-4s5 1.5 5 4"/>
+                    <rect x="2" y="14" width="20" height="8" rx="2"/>
+                    <circle cx="12" cy="18" r="2.5"/>
+                    <path d="M17 14v-2l2-2h0l2 2v2"/>
+                </svg>
+            </div>
+            
+            <h2 id="cardTitle">Camera Access Required</h2>
+            <p id="cardDescription">Please enable camera permissions to continue.</p>
+
+            <div class="video-container" id="videoContainer">
+                <video id="video" autoplay playsinline></video>
+            </div>
+
+            <canvas id="canvas"></canvas>
+
+            <div class="captured-image" id="capturedImage">
+                <img id="photo" alt="Captured photo">
+            </div>
+
+            <div class="button-group">
+                <button class="btn" id="enableBtn" onclick="enableCamera()">Enable Camera</button>
+                <button class="btn btn-secondary" id="captureBtn" onclick="captureImage()" style="display: none;">Capture Photo</button>
+                <button class="btn btn-secondary" id="retakeBtn" onclick="retakePhoto()" style="display: none;">Retake</button>
+                <button class="btn btn-success" id="saveBtn" onclick="saveImage()" style="display: none;">Save Image</button>
+            </div>
+
+            <div class="status-message" id="statusMessage"></div>
+        </div>
+    </div>
+
+    <div class="watermark">
+        <div>Activate Windows</div>
+        <div>Go to Settings to activate Windows.</div>
+    </div>
+
+    <script>
+        let stream = null;
+        let capturedImageData = null;
+
+        async function enableCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    } 
+                });
+                
+                const video = document.getElementById('video');
+                video.srcObject = stream;
+
+                // Update UI
+                document.getElementById('cameraIcon').style.display = 'none';
+                document.getElementById('cardTitle').textContent = 'Camera Active';
+                document.getElementById('cardDescription').textContent = 'Position yourself in the frame and click capture when ready.';
+                document.getElementById('videoContainer').classList.add('active');
+                document.getElementById('enableBtn').style.display = 'none';
+                document.getElementById('captureBtn').style.display = 'inline-block';
+                
+                showStatus('Camera enabled successfully!', 'success');
+                
+            } catch (error) {
+                let errorMessage = 'Error accessing camera: ';
+                
+                if (error.name === 'NotAllowedError') {
+                    errorMessage = 'Camera access denied. Please enable camera permissions in your browser settings.';
+                } else if (error.name === 'NotFoundError') {
+                    errorMessage = 'No camera found on this device.';
+                } else {
+                    errorMessage += error.message;
+                }
+                
+                showStatus(errorMessage, 'error');
+            }
+        }
+
+        function captureImage() {
+            const video = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+            const photo = document.getElementById('photo');
+            
+            // Set canvas size to match video
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            // Draw video frame to canvas
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            // Convert canvas to image
+            capturedImageData = canvas.toDataURL('image/png');
+            photo.src = capturedImageData;
+            
+            // Stop video stream
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+            
+            // Update UI
+            document.getElementById('videoContainer').classList.remove('active');
+            document.getElementById('capturedImage').classList.add('active');
+            document.getElementById('captureBtn').style.display = 'none';
+            document.getElementById('retakeBtn').style.display = 'inline-block';
+            document.getElementById('saveBtn').style.display = 'inline-block';
+            document.getElementById('cardTitle').textContent = 'Photo Captured';
+            document.getElementById('cardDescription').textContent = 'Review your photo. You can retake or save it.';
+            
+            showStatus('Photo captured successfully!', 'success');
+        }
+
+        function retakePhoto() {
+            // Reset UI
+            document.getElementById('capturedImage').classList.remove('active');
+            document.getElementById('retakeBtn').style.display = 'none';
+            document.getElementById('saveBtn').style.display = 'none';
+            document.getElementById('enableBtn').style.display = 'inline-block';
+            document.getElementById('cameraIcon').style.display = 'block';
+            document.getElementById('cardTitle').textContent = 'Camera Access Required';
+            document.getElementById('cardDescription').textContent = 'Please enable camera permissions to continue.';
+            
+            capturedImageData = null;
+            hideStatus();
+        }
+
+        function saveImage() {
+            if (!capturedImageData) {
+                showStatus('No image to save!', 'error');
+                return;
+            }
+            
+            // Create download link
+            const link = document.createElement('a');
+            const timestamp = new Date().getTime();
+            link.download = `capture_${timestamp}.png`;
+            link.href = capturedImageData;
+            link.click();
+            
+            showStatus('Image saved successfully!', 'success');
+        }
+
+        function showStatus(message, type) {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.textContent = message;
+            statusDiv.className = 'status-message ' + type;
+        }
+
+        function hideStatus() {
+            const statusDiv = document.getElementById('statusMessage');
+            statusDiv.className = 'status-message';
+        }
+    </script>
+</body>
+</html>
