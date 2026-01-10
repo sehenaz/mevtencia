@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MEVTENCIA - Employee Profile</title>
+
     <style>
         * {
             margin: 0;
@@ -19,41 +20,34 @@
             flex-direction: column;
         }
 
-        /* Navigation Bar */
+        /* Navbar */
         .navbar {
             background-color: #3f51b5;
             padding: 15px 40px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
         }
 
         .logo {
             color: white;
             font-size: 24px;
             font-weight: bold;
-            letter-spacing: 1px;
         }
 
         .nav-links {
+            list-style: none;
             display: flex;
             gap: 30px;
-            list-style: none;
         }
 
         .nav-links a {
             color: white;
             text-decoration: none;
-            font-size: 16px;
-            transition: opacity 0.3s;
         }
 
-        .nav-links a:hover {
-            opacity: 0.8;
-        }
-
-        /* Main Content */
+        /* Main container */
         .container {
             flex: 1;
             display: flex;
@@ -65,7 +59,7 @@
         .profile-card {
             background: white;
             border-radius: 20px;
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
             width: 100%;
             max-width: 450px;
             overflow: hidden;
@@ -73,36 +67,46 @@
 
         .card-header {
             background: linear-gradient(135deg, #3f51b5 0%, #2c3e9e 100%);
-            padding: 15px;
+            padding: 20px;
             text-align: center;
-            border-radius: 20px 20px 0 0;
         }
 
+        /* PROFILE ICON */
         .profile-icon {
-            width: 60px;
-            height: 60px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            display: inline-flex;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background: rgba(255,255,255,0.2);
+            border: 3px solid rgba(255,255,255,0.4);
+            display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        /* ⭐ THIS IS THE MAIN FIX ⭐ */
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
         }
 
         .profile-icon svg {
-            width: 30px;
-            height: 30px;
+            width: 70px;
+            height: 70px;
             fill: white;
         }
 
         .card-title {
             color: white;
-            font-size: 28px;
-            font-weight: 700;
+            font-size: 26px;
+            font-weight: bold;
         }
 
         .card-body {
-            padding: 40px;
+            padding: 35px;
         }
 
         .form-group {
@@ -110,158 +114,61 @@
         }
 
         .form-group label {
-            display: block;
             color: #3f51b5;
             font-weight: 600;
-            margin-bottom: 10px;
-            font-size: 14px;
-        }
-
-        .input-wrapper {
-            position: relative;
-        }
-
-        .input-icon {
-            position: absolute;
-            left: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 18px;
-            height: 18px;
-            fill: #3f51b5;
+            margin-bottom: 8px;
+            display: block;
         }
 
         .form-control {
             width: 100%;
-            padding: 14px 15px 14px 45px;
-            border: 2px solid #e0e7ff;
+            padding: 14px;
             border-radius: 10px;
-            font-size: 15px;
-            transition: all 0.3s;
+            border: 2px solid #e0e7ff;
             outline: none;
-            background: #f8f9ff;
+            font-size: 15px;
         }
 
         .form-control:focus {
             border-color: #3f51b5;
-            background: white;
-            box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.1);
-        }
-
-        .form-control::placeholder {
-            color: #b0b8d4;
-        }
-
-        .password-toggle {
-            position: absolute;
-            right: 15px;
-            top: 50%;
-            transform: translateY(-50%);
-            cursor: pointer;
-            width: 20px;
-            height: 20px;
-            fill: #3f51b5;
-            transition: opacity 0.3s;
-        }
-
-        .password-toggle:hover {
-            opacity: 0.7;
         }
 
         .login-btn {
             width: 100%;
             padding: 15px;
-            background: linear-gradient(135deg, #3f51b5 0%, #2c3e9e 100%);
+            background: linear-gradient(135deg, #3f51b5, #2c3e9e);
             color: white;
             border: none;
             border-radius: 10px;
             font-size: 16px;
-            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 10px;
+            font-weight: 600;
         }
 
         .login-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 20px rgba(63, 81, 181, 0.4);
-        }
-
-        .login-btn:active {
-            transform: translateY(0);
-        }
-
-        .login-btn svg {
-            width: 20px;
-            height: 20px;
-            fill: white;
-        }
-
-        .support-text {
-            text-align: center;
-            margin-top: 20px;
-            color: #666;
-            font-size: 14px;
-        }
-
-        .support-link {
-            color: #3f51b5;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.3s;
-        }
-
-        .support-link:hover {
-            color: #2c3e9e;
-            text-decoration: underline;
-        }
-
-        /* Responsive */
-        @media (max-width: 768px) {
-            .navbar {
-                padding: 15px 20px;
-            }
-
-            .nav-links {
-                gap: 15px;
-            }
-
-            .nav-links a {
-                font-size: 14px;
-            }
-
-            .card-body {
-                padding: 30px 25px;
-            }
-
-            .container {
-                padding: 20px;
-            }
+            box-shadow: 0 5px 20px rgba(63,81,181,0.4);
         }
     </style>
 </head>
+
 <body>
-    <!-- Navigation Bar -->
+
+    <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">MEVTENCIA</div>
         <ul class="nav-links">
             <li><a href="mev.html">Employee Login</a></li>
             <li><a href="adminLogin.html">Admin Login</a></li>
             <li><a href="EmployeeProfile.html">Profile</a></li>
-            <li><a href="#holidays">Holidays</a></li>
         </ul>
     </nav>
 
-    <!-- Main Content -->
+    <!-- Profile Card -->
     <div class="container">
         <div class="profile-card">
-            <!-- Card Header -->
+
             <div class="card-header">
-                <div class="profile-icon">
+                <div class="profile-icon" id="profileIcon">
                     <svg viewBox="0 0 24 24">
                         <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
                     </svg>
@@ -269,133 +176,48 @@
                 <h1 class="card-title">Employee Profile</h1>
             </div>
 
-            <!-- Card Body -->
             <div class="card-body">
-                <form id="profileForm">
-                    <!-- Admin ID Field -->
+                <form>
                     <div class="form-group">
-                        <label for="adminId">Admin ID</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24">
-                                <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-                            </svg>
-                            <input 
-                                type="text" 
-                                id="adminId" 
-                                class="form-control" 
-                                placeholder="Enter Admin ID"
-                                required
-                            >
-                        </div>
+                        <label>Admin ID</label>
+                        <input type="text" class="form-control" placeholder="Enter Admin ID">
                     </div>
 
-                    <!-- Password Field -->
                     <div class="form-group">
-                        <label for="password">Password</label>
-                        <div class="input-wrapper">
-                            <svg class="input-icon" viewBox="0 0 24 24">
-                                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
-                            </svg>
-                            <input 
-                                type="password" 
-                                id="password" 
-                                class="form-control" 
-                                placeholder="Enter Password"
-                                required
-                            >
-                            <svg class="password-toggle" id="togglePassword" viewBox="0 0 24 24">
-                                <path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>
-                            </svg>
-                        </div>
+                        <label>Password</label>
+                        <input type="password" class="form-control" placeholder="Enter Password">
                     </div>
 
-                    <!-- Login Button -->
-                    <button type="submit" class="login-btn">
-                        <svg viewBox="0 0 24 24">
-                            <path d="M10 17l5-5-5-5v10z"/>
-                        </svg>
-                        Login
-                    </button>
-
-                    <!-- Support Link -->
-                    <div class="support-text">
-                        Assistance required? <a href="#support" class="support-link">Support Team</a>
-                    </div>
+                    <button class="login-btn">Login</button>
                 </form>
             </div>
+
         </div>
     </div>
+<p id="employeeLocation" style="margin-top:10px;color:#555;"></p>
 
     <script>
-        // Password toggle functionality
-        const togglePassword = document.getElementById('togglePassword');
-        const passwordInput = document.getElementById('password');
-        let isPasswordVisible = false;
+        window.addEventListener("load", () => {
+            const photo = localStorage.getItem("employeePhoto");
 
-        togglePassword.addEventListener('click', function() {
-            isPasswordVisible = !isPasswordVisible;
-            
-            if (isPasswordVisible) {
-                passwordInput.type = 'text';
-                togglePassword.innerHTML = '<path d="M12 7c2.76 0 5 2.24 5 5 0 .65-.13 1.26-.36 1.83l2.92 2.92c1.51-1.26 2.7-2.89 3.43-4.75-1.73-4.39-6-7.5-11-7.5-1.4 0-2.74.25-3.98.7l2.16 2.16C10.74 7.13 11.35 7 12 7zM2 4.27l2.28 2.28.46.46C3.08 8.3 1.78 10.02 1 12c1.73 4.39 6 7.5 11 7.5 1.55 0 3.03-.3 4.38-.84l.42.42L19.73 22 21 20.73 3.27 3 2 4.27zM7.53 9.8l1.55 1.55c-.05.21-.08.43-.08.65 0 1.66 1.34 3 3 3 .22 0 .44-.03.65-.08l1.55 1.55c-.67.33-1.41.53-2.2.53-2.76 0-5-2.24-5-5 0-.79.2-1.53.53-2.2zm4.31-.78l3.15 3.15.02-.16c0-1.66-1.34-3-3-3l-.17.01z"/>';
-            } else {
-                passwordInput.type = 'password';
-                togglePassword.innerHTML = '<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>';
+            if (photo) {
+                const profileIcon = document.getElementById("profileIcon");
+                const img = document.createElement("img");
+                img.src = photo;
+                profileIcon.innerHTML = "";
+                profileIcon.appendChild(img);
             }
         });
 
-        // Form submission handler
-        document.getElementById('profileForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            const adminId = document.getElementById('adminId').value;
-            const password = document.getElementById('password').value;
+        
+const loc = localStorage.getItem('captureLocation');
+if (loc) {
+    document.getElementById('employeeLocation').innerText =
+        "📍 Last Capture Location: " + loc;
+}
 
-            // Basic validation
-            if (adminId.trim() === '' || password.trim() === '') {
-                alert('Please fill in all fields');
-                return;
-            }
 
-            // Simulate login process
-            console.log('Admin ID:', adminId);
-            console.log('Attempting login...');
-            
-            // Show loading state
-            const loginBtn = document.querySelector('.login-btn');
-            const originalText = loginBtn.innerHTML;
-            loginBtn.innerHTML = '<span>Logging in...</span>';
-            loginBtn.disabled = true;
-
-            // Simulate API call
-            setTimeout(() => {
-                alert('Login successful! Redirecting to dashboard...');
-                loginBtn.innerHTML = originalText;
-                loginBtn.disabled = false;
-                
-                // Redirect to dashboard
-                // window.location.href = 'dashboard.html';
-            }, 1500);
-        });
-
-        // Add entrance animation
-        window.addEventListener('load', function() {
-            const card = document.querySelector('.profile-card');
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)';
-            
-            setTimeout(() => {
-                card.style.transition = 'all 0.6s ease';
-                card.style.opacity = '1';
-                card.style.transform = 'translateY(0)';
-            }, 100);
-        });
-
-        // Support link handler
-        document.querySelector('.support-link').addEventListener('click', function(e) {
-            e.preventDefault();
-            alert('Contact Support Team:\n\nEmail: support@mevtencia.com\nPhone: +1-800-MEVTENCIA\n\nOur team is available 24/7 to assist you.');
-        });
     </script>
+
 </body>
 </html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mevtencia - Employee Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .navbar {
+            background-color: #4257c9;
+            padding: 12px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .login-card {
+            background: white;
+            border-radius: 0;
+            padding: 40px;
+            box-shadow: none;
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .brand-logo {
+            width: 180px;
+            height: 75px;
+            background: linear-gradient(135deg, #3b5fc7 0%, #4a6fd9 100%);
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            color: white;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .brand-logo-text {
+            display: flex;
+            align-items: center;
+        }
+
+        .mev-text {
+            font-style: normal;
+        }
+
+        .tencia-text {
+            font-style: italic;
+            font-weight: 300;
+        }
+
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid #4a5dc7;
+            margin: 0 auto 30px;
+            background-color: #e0e0e0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .profile-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #666;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a5dc7;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #666;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 50px;
+            height: 26px;
+            background-color: #ccc;
+            border-radius: 13px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .toggle-switch.active {
+            background-color: #4a5dc7;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 20px;
+            height: 20px;
+            background-color: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            transform: translateX(24px);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-back {
+            background-color: white;
+            color: #4a5dc7;
+            border: 2px solid #4a5dc7;
+        }
+
+        .btn-back:hover {
+            background-color: #f0f0f0;
+        }
+
+        .btn-login {
+            background-color: #0066ff;
+            color: white;
+        }
+
+        .btn-login:hover {
+            background-color: #0052cc;
+        }
+
+        .location-info {
+            background-color: #fff9e6;
+            border-left: 4px solid #ffc107;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #666;
+            text-align: left;
+        }
+
+        .sun-icon, .moon-icon {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">MEVTENCIA</div>
+        <div class="nav-links">
+            <a href="EmployeeLogin.html">Employee Login</a>
+            <a href="adminLogin.html">Admin Login</a>
+            <a href="EmployeeProfile.html">Profile</a>
+            <a href="#holidays">Holidays</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="login-card">
+            <div class="brand-logo">
+                <div class="brand-logo-text">
+                    <span class="mev-text">Mev</span><span class="tencia-text">tencia</span>
+                </div>
+            </div>
+
+            <div class="profile-image" id="profileImage">
+                <div class="profile-placeholder" id="profilePlaceholder">👤</div>
+                <img id="capturedPhoto" style="display: none;" alt="Profile">
+            </div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Enter Employee Id</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="employeeId" placeholder="Enter Employee Id" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Enter Password</label>
+                    <div class="input-wrapper">
+                        <span class="input-icon">👁️</span>
+                        <input type="password" id="password" placeholder="Enter Password" required>
+                        <span class="toggle-password" onclick="togglePassword()">👁️</span>
+                    </div>
+                </div>
+
+                <div class="theme-toggle">
+                    <span class="sun-icon">☀️</span>
+                    <div class="toggle-switch" onclick="toggleTheme()" id="themeToggle">
+                        <div class="toggle-slider"></div>
+                    </div>
+                    <span class="moon-icon">🌙</span>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn btn-back" onclick="goBack()">Back</button>
+                    <button type="submit" class="btn btn-login">Login</button>
+                </div>
+            </form>
+
+            <div class="location-info">
+                📍 Behala, Kolkata, Kolkata Metropolitan Area, Kolkata, West Beng...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load captured image from localStorage on page load
+        window.addEventListener('DOMContentLoaded', function() {
+            const savedImage = localStorage.getItem('capturedProfileImage');
+            if (savedImage) {
+                const photoElement = document.getElementById('capturedPhoto');
+                const placeholder = document.getElementById('profilePlaceholder');
+                
+                photoElement.src = savedImage;
+                photoElement.style.display = 'block';
+                placeholder.style.display = 'none';
+            }
+        });
+
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            passwordInput.type = passwordInput.type === 'password' ? 'text' : 'password';
+        }
+
+        function toggleTheme() {
+            const toggle = document.getElementById('themeToggle');
+            toggle.classList.toggle('active');
+            document.body.style.filter = toggle.classList.contains('active') ? 'invert(1) hue-rotate(180deg)' : 'none';
+        }
+
+        function goBack() {
+            window.history.back();
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const employeeId = document.getElementById('employeeId').value;
+            const password = document.getElementById('password').value;
+            
+            if (employeeId && password) {
+                alert('Login successful! (Demo)');
+                // Here you would normally send the data to your server
+            }
+        });
+    </script>
+</body>
+</html>
