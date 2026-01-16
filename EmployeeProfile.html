@@ -20,7 +20,7 @@
             flex-direction: column;
         }
 
-        /* Navbar */
+        
         .navbar {
             background-color: #3f51b5;
             padding: 15px 40px;
@@ -60,6 +60,7 @@
             background: white;
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            
             width: 100%;
             max-width: 450px;
             overflow: hidden;
@@ -160,6 +161,7 @@
             <li><a href="mev.html">Employee Login</a></li>
             <li><a href="adminLogin.html">Admin Login</a></li>
             <li><a href="EmployeeProfile.html">Profile</a></li>
+            <li><a href="AttendanceTracker.html">Attendance</a></li>
         </ul>
     </nav>
 
@@ -179,8 +181,8 @@
             <div class="card-body">
                 <form>
                     <div class="form-group">
-                        <label>Admin ID</label>
-                        <input type="text" class="form-control" placeholder="Enter Admin ID">
+                        <label>Employee ID</label>
+                        <input type="text" class="form-control" placeholder="Enter Employee ID">
                     </div>
 
                     <div class="form-group">
@@ -188,7 +190,8 @@
                         <input type="password" class="form-control" placeholder="Enter Password">
                     </div>
 
-                    <button class="login-btn">Login</button>
+                    <button class="login-btn">       
+        <a href="AttendanceTracker.html">login</a></button>
                 </form>
             </div>
 
@@ -197,24 +200,28 @@
 <p id="employeeLocation" style="margin-top:10px;color:#555;"></p>
 
     <script>
-        window.addEventListener("load", () => {
-            const photo = localStorage.getItem("employeePhoto");
+        
 
-            if (photo) {
-                const profileIcon = document.getElementById("profileIcon");
-                const img = document.createElement("img");
-                img.src = photo;
-                profileIcon.innerHTML = "";
-                profileIcon.appendChild(img);
-            }
-        });
+
 
         
-const loc = localStorage.getItem('captureLocation');
-if (loc) {
-    document.getElementById('employeeLocation').innerText =
-        "📍 Last Capture Location: " + loc;
-}
+window.onload = () => {
+
+    const photo = localStorage.getItem("employeePhoto");
+    if (photo) {
+        const img = document.createElement("img");
+        img.src = photo;
+        document.getElementById("profileIcon").appendChild(img);
+    }
+
+    const loc = localStorage.getItem("captureLocation");
+    if (loc) {
+        const el = document.getElementById("employeeLocation");
+        el.style.display = "block";
+        el.innerText = "📍 Capture Location: " + loc;
+    }
+};
+
 
 
     </script>
