@@ -86,7 +86,6 @@
             overflow: hidden;
         }
 
-        /* ⭐ THIS IS THE MAIN FIX ⭐ */
         .profile-icon img {
             width: 100%;
             height: 100%;
@@ -149,6 +148,22 @@
         .login-btn:hover {
             box-shadow: 0 5px 20px rgba(63,81,181,0.4);
         }
+
+        .error-message {
+            color: #d32f2f;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+            text-align: center;
+        }
+
+        .success-message {
+            color: #2e7d32;
+            font-size: 14px;
+            margin-top: 10px;
+            display: none;
+            text-align: center;
+        }
     </style>
 </head>
 
@@ -161,7 +176,7 @@
             <li><a href="mev.html">Employee Login</a></li>
             <li><a href="adminLogin.html">Admin Login</a></li>
             <li><a href="EmployeeProfile.html">Profile</a></li>
-            <li><a href="AttendanceTracker.html">Attendance</a></li>
+            <li><a href="AttendenceTracker.html">Attendance</a></li>
         </ul>
     </nav>
 
@@ -179,51 +194,98 @@
             </div>
 
             <div class="card-body">
-                <form>
+                <form id="loginForm">
                     <div class="form-group">
                         <label>Employee ID</label>
-                        <input type="text" class="form-control" placeholder="Enter Employee ID">
+                        <input type="text" class="form-control" id="employeeId" placeholder="Enter Employee ID" required>
                     </div>
 
                     <div class="form-group">
                         <label>Password</label>
-                        <input type="password" class="form-control" placeholder="Enter Password">
+                        <input type="password" class="form-control" id="password" placeholder="Enter Password" required>
                     </div>
 
-                    <button class="login-btn">       
-        <a href="AttendanceTracker.html">login</a></button>
+                    <button type="submit" class="login-btn">Login</button>
+                    
+                    <div class="error-message" id="errorMessage"></div>
+                    <div class="success-message" id="successMessage"></div>
                 </form>
             </div>
 
         </div>
     </div>
-<p id="employeeLocation" style="margin-top:10px;color:#555;"></p>
+    <p id="employeeLocation" style="margin-top:10px;color:#555;"></p>
 
     <script>
-        
+        // Common password for all employees
+        const COMMON_PASSWORD = "2026";
 
+        // List of valid employee IDs
+        const validEmployeeIds = [
+            "mev336",
+            "mev337", 
+            "mev338",
+            "mev339",
+            "EMP005",
+            "EMP006",
+            "EMP007",
+            "EMP008",
+            "EMP009",
+            "EMP010"
+        ];
 
+        window.onload = () => {
+            const photo = localStorage.getItem("employeePhoto");
+            if (photo) {
+                const img = document.createElement("img");
+                img.src = photo;
+                document.getElementById("profileIcon").appendChild(img);
+            }
 
-        
-window.onload = () => {
+            const loc = localStorage.getItem("captureLocation");
+            if (loc) {
+                const el = document.getElementById("employeeLocation");
+                el.style.display = "block";
+                el.innerText = "📍 Capture Location: " + loc;
+            }
+        };
 
-    const photo = localStorage.getItem("employeePhoto");
-    if (photo) {
-        const img = document.createElement("img");
-        img.src = photo;
-        document.getElementById("profileIcon").appendChild(img);
-    }
-
-    const loc = localStorage.getItem("captureLocation");
-    if (loc) {
-        const el = document.getElementById("employeeLocation");
-        el.style.display = "block";
-        el.innerText = "📍 Capture Location: " + loc;
-    }
-};
-
-
-
+        // Login form handling
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const employeeId = document.getElementById("employeeId").value.trim();
+            const password = document.getElementById("password").value;
+            const errorMsg = document.getElementById("errorMessage");
+            const successMsg = document.getElementById("successMessage");
+            
+            // Hide previous messages
+            errorMsg.style.display = "none";
+            successMsg.style.display = "none";
+            
+            // Check if employee ID exists
+            if (!validEmployeeIds.includes(employeeId)) {
+                errorMsg.textContent = "Invalid Employee ID!";
+                errorMsg.style.display = "block";
+                return;
+            }
+            
+            // Check if password matches
+            if (password !== COMMON_PASSWORD) {
+                errorMsg.textContent = "Incorrect Password!";
+                errorMsg.style.display = "block";
+                return;
+            }
+            
+            // Success - store employee ID and redirect
+            localStorage.setItem("loggedInEmployeeId", employeeId);
+            successMsg.textContent = "Login Successful! Redirecting...";
+            successMsg.style.display = "block";
+            
+            setTimeout(() => {
+                window.location.href = "AttendenceTracker.html";
+            }, 1000);
+        });
     </script>
 
 </body>

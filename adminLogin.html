@@ -285,7 +285,9 @@
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
                             <path d="M10 17l5-5-5-5v10z"/>
                         </svg>
-                        Secure Login
+
+                        <a href="AdminControlPanel.html">Secure Login</a>
+
                     </button>
                 </form>
             </div>
@@ -300,6 +302,7 @@
 
     <script>
         // Form submission handler
+        
         document.getElementById('loginForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
@@ -335,6 +338,31 @@
                 document.querySelector('.login-wrapper').style.transform = 'translateY(0)';
             }, 100);
         });
+       
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+
+    const adminId = document.getElementById("adminId").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    // ✅ Hardcoded admin credentials (DEMO)
+    const VALID_ADMIN_ID = "Sehenaz";
+    const VALID_PASSWORD = "6556";
+
+    if (adminId === VALID_ADMIN_ID && password === VALID_PASSWORD) {
+        alert("Login Successful");
+
+        // Optional: save login state
+        sessionStorage.setItem("isAdminLoggedIn", "true");
+
+        // ✅ Redirect to Admin Panel
+        window.location.href = "AdminControllerPanel.html";
+    } else {
+        alert("Invalid Admin ID or Password");
+    }
+});
+
+
     </script>
 </body>
 </html>

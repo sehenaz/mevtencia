@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEVTENCIA - Employee Profile</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8eef5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .navbar {
+            background-color: #3f51b5;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .container {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 450px;
+            overflow: hidden;
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #3f51b5 0%, #2c3e9e 100%);
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .profile-icon {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            background: rgba(255,255,255,0.2);
+            border: 3px solid rgba(255,255,255,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .profile-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        
+        .profile-icon svg {
+            width: 70px;
+            height: 70px;
+            fill: white;
+        }
+        
+        .card-title {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+        }
+        
+        .card-body {
+            padding: 35px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-group label {
+            color: #3f51b5;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid #e0e7ff;
+            outline: none;
+            font-size: 15px;
+        }
+        
+        .form-control:focus {
+            border-color: #3f51b5;
+        }
+        
+        .form-control.error {
+            border-color: #f44336;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(135deg, #3f51b5, #2c3e9e);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .login-btn:hover {
+            box-shadow: 0 5px 20px rgba(63,81,181,0.4);
+        }
+        
+        .secondary-btn {
+            width: 100%;
+            padding: 12px;
+            background: transparent;
+            color: #3f51b5;
+            border: 2px solid #3f51b5;
+            border-radius: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .secondary-btn:hover {
+            background: #f0f4ff;
+        }
+        
+        .error-message, .success-message {
+            font-size: 14px;
+            margin-top: 10px;
+            text-align: center;
+            display: none;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .error-message {
+            color: #f44336;
+            background: #ffebee;
+        }
+        
+        .success-message {
+            color: #4caf50;
+            background: #e8f5e9;
+        }
+        
+        .error-message.show, .success-message.show {
+            display: block;
+        }
+        
+        .form-section {
+            display: none;
+        }
+        
+        .form-section.active {
+            display: block;
+        }
+        
+        .text-link {
+            color: #3f51b5;
+            text-decoration: none;
+            font-size: 14px;
+            display: block;
+            text-align: center;
+            margin-top: 15px;
+            cursor: pointer;
+        }
+        
+        .text-link:hover {
+            text-decoration: underline;
+        }
+        
+        #employeeLocation {
+            margin-top: 20px;
+            color: #555;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo">MEVTENCIA</div>
+        <ul class="nav-links">
+            <li><a href="mev.html">Employee Login</a></li>
+            <li><a href="adminLogin.html">Admin Login</a></li>
+            <li><a href="EmployeeProfile.html">Profile</a></li>
+            <li><a href="AttendenceTracker.html">Attendance</a></li>
+        </ul>
+    </nav>
+    
+    <!-- Profile Card -->
+    <div class="container">
+        <div class="profile-card">
+            
+            <div class="card-header">
+                <div class="profile-icon" id="profileIcon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                </div>
+                <h1 class="card-title" id="cardTitle">Employee Login</h1>
+            </div>
+            
+            <div class="card-body">
+                <!-- Login Form -->
+                <div id="loginSection" class="form-section active">
+                    <form id="loginForm">
+                        <div class="form-group">
+                            <label>Employee ID</label>
+                            <input type="text" id="loginEmployeeId" name="employeeId" class="form-control" placeholder="Enter Employee ID" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="loginPassword" name="password" class="form-control" placeholder="Enter Password" required>
+                        </div>
+                        
+                        <div class="error-message" id="loginError">Invalid Employee ID or Password</div>
+                        
+                        <button type="submit" class="login-btn">Login</button>
+                        <button type="button" class="secondary-btn" onclick="showSection('register')">Create New Account</button>
+                        
+                        <a class="text-link" onclick="showSection('forgot')">Forgot Password?</a>
+                    </form>
+                </div>
+                
+                <!-- Registration Form -->
+                <div id="registerSection" class="form-section">
+                    <form id="registerForm">
+                        <div class="form-group">
+                            <label>Create Employee ID</label>
+                            <input type="text" id="newEmployeeId" class="form-control" placeholder="Choose your Employee ID" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="fullName" class="form-control" placeholder="Enter your full name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Create Password</label>
+                            <input type="password" id="newPassword" class="form-control" placeholder="Create a password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                        </div>
+                        
+                        <div class="error-message" id="registerError"></div>
+                        <div class="success-message" id="registerSuccess"></div>
+                        
+                        <button type="submit" class="login-btn">Register</button>
+                        <button type="button" class="secondary-btn" onclick="showSection('login')">Back to Login</button>
+                    </form>
+                </div>
+                
+                <!-- Forgot Password Form -->
+                <div id="forgotSection" class="form-section">
+                    <form id="forgotForm">
+                        <div class="form-group">
+                            <label>Employee ID</label>
+                            <input type="text" id="forgotEmployeeId" class="form-control" placeholder="Enter your Employee ID" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="forgotEmail" class="form-control" placeholder="Enter registered email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>New Password</label>
+                            <input type="password" id="resetPassword" class="form-control" placeholder="Enter new password" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Confirm New Password</label>
+                            <input type="password" id="resetConfirmPassword" class="form-control" placeholder="Confirm new password" required>
+                        </div>
+                        
+                        <div class="error-message" id="forgotError"></div>
+                        <div class="success-message" id="forgotSuccess"></div>
+                        
+                        <button type="submit" class="login-btn">Reset Password</button>
+                        <button type="button" class="secondary-btn" onclick="showSection('login')">Back to Login</button>
+                    </form>
+                </div>
+                
+            </div>
+            
+        </div>
+    </div>
+    
+    <p id="employeeLocation"></p>
+    
+    <script>
+        // Initialize employees from localStorage or use empty object
+        let employees = JSON.parse(localStorage.getItem('employees')) || {};
+        
+        // Load profile photo and location on page load
+        window.onload = () => {
+            const photo = localStorage.getItem("employeePhoto");
+            if (photo) {
+                const img = document.createElement("img");
+                img.src = photo;
+                document.getElementById("profileIcon").appendChild(img);
+            }
+            
+            const loc = localStorage.getItem("captureLocation");
+            if (loc) {
+                const el = document.getElementById("employeeLocation");
+                el.style.display = "block";
+                el.innerText = "📍 Capture Location: " + loc;
+            }
+        };
+        
+        // Function to show different sections
+        function showSection(section) {
+            document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.error-message, .success-message').forEach(m => m.classList.remove('show'));
+            
+            if (section === 'login') {
+                document.getElementById('loginSection').classList.add('active');
+                document.getElementById('cardTitle').textContent = 'Employee Login';
+            } else if (section === 'register') {
+                document.getElementById('registerSection').classList.add('active');
+                document.getElementById('cardTitle').textContent = 'Create Account';
+            } else if (section === 'forgot') {
+                document.getElementById('forgotSection').classList.add('active');
+                document.getElementById('cardTitle').textContent = 'Reset Password';
+            }
+        }
+        
+        // Handle Login
+        document.getElementById("loginForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const employeeId = document.getElementById("loginEmployeeId").value.trim();
+            const password = document.getElementById("loginPassword").value;
+            const errorMessage = document.getElementById("loginError");
+            
+            errorMessage.classList.remove("show");
+            
+            if (employees[employeeId] && employees[employeeId].password === password) {
+                localStorage.setItem("loggedInEmployeeId", employeeId);
+                localStorage.setItem("loggedInEmployeeName", employees[employeeId].name);
+                window.location.href = "AttendanceTracker.html";
+            } else {
+                errorMessage.classList.add("show");
+            }
+        });
+        
+        // Handle Registration
+        document.getElementById("registerForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const employeeId = document.getElementById("newEmployeeId").value.trim();
+            const fullName = document.getElementById("fullName").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("newPassword").value;
+            const confirmPassword = document.getElementById("confirmPassword").value;
+            const errorMessage = document.getElementById("registerError");
+            const successMessage = document.getElementById("registerSuccess");
+            
+            errorMessage.classList.remove("show");
+            successMessage.classList.remove("show");
+            
+            // Validation
+            if (employees[employeeId]) {
+                errorMessage.textContent = "This Employee ID already exists. Please choose another.";
+                errorMessage.classList.add("show");
+                return;
+            }
+            
+            if (password.length < 6) {
+                errorMessage.textContent = "Password must be at least 6 characters long.";
+                errorMessage.classList.add("show");
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                errorMessage.textContent = "Passwords do not match.";
+                errorMessage.classList.add("show");
+                return;
+            }
+            
+            // Register new employee
+            employees[employeeId] = {
+                name: fullName,
+                email: email,
+                password: password
+            };
+            
+            localStorage.setItem('employees', JSON.stringify(employees));
+            
+            successMessage.textContent = "Account created successfully! Redirecting to login...";
+            successMessage.classList.add("show");
+            
+            // Clear form and redirect to login after 2 seconds
+            setTimeout(() => {
+                document.getElementById("registerForm").reset();
+                showSection('login');
+            }, 2000);
+        });
+        
+        // Handle Forgot Password
+        document.getElementById("forgotForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const employeeId = document.getElementById("forgotEmployeeId").value.trim();
+            const email = document.getElementById("forgotEmail").value.trim();
+            const newPassword = document.getElementById("resetPassword").value;
+            const confirmPassword = document.getElementById("resetConfirmPassword").value;
+            const errorMessage = document.getElementById("forgotError");
+            const successMessage = document.getElementById("forgotSuccess");
+            
+            errorMessage.classList.remove("show");
+            successMessage.classList.remove("show");
+            
+            // Validation
+            if (!employees[employeeId]) {
+                errorMessage.textContent = "Employee ID not found.";
+                errorMessage.classList.add("show");
+                return;
+            }
+            
+            if (employees[employeeId].email !== email) {
+                errorMessage.textContent = "Email does not match our records.";
+                errorMessage.classList.add("show");
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                errorMessage.textContent = "Password must be at least 6 characters long.";
+                errorMessage.classList.add("show");
+                return;
+            }
+            
+            if (newPassword !== confirmPassword) {
+                errorMessage.textContent = "Passwords do not match.";
+                errorMessage.classList.add("show");
+                return;
+            }
+            
+            // Update password
+            employees[employeeId].password = newPassword;
+            localStorage.setItem('employees', JSON.stringify(employees));
+            
+            successMessage.textContent = "Password reset successfully! Redirecting to login...";
+            successMessage.classList.add("show");
+            
+            // Clear form and redirect to login after 2 seconds
+            setTimeout(() => {
+                document.getElementById("forgotForm").reset();
+                showSection('login');
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
