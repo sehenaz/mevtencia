@@ -100,26 +100,16 @@
             gap: 8px;
         }
 
-        .auto-logout-notice {
-            background: #fff3cd;
-            border: 2px solid #ffc107;
-            padding: 12px 20px;
-            border-radius: 10px;
-            margin-top: 15px;
-            color: #856404;
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .half-day-notice {
-            background: #e3f2fd;
-            border: 2px solid #2196f3;
-            padding: 12px 20px;
-            border-radius: 10px;
-            margin-top: 10px;
-            color: #0d47a1;
+        .location-badge {
+            background: #e8eef5;
+            padding: 8px 15px;
+            border-radius: 20px;
             font-size: 13px;
-            
+            color: #3f51b5;
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .clock-section {
@@ -227,17 +217,6 @@
             color: #3f51b5;
         }
 
-        .half-day-badge {
-            background: #ff9800;
-            color: white;
-            padding: 4px 12px;
-            border-radius: 12px;
-            font-size: 12px;
-            font-weight: 600;
-            display: inline-block;
-            margin-top: 8px;
-        }
-
         .attendance-table {
             background: white;
             border-radius: 20px;
@@ -278,13 +257,8 @@
             font-weight: 600;
         }
 
-        .status-half-day {
-            color: #ff9800;
-            font-weight: 600;
-        }
-
-        .status-auto-logout {
-            color: #ff9800;
+        .status-absent {
+            color: #f44336;
             font-weight: 600;
         }
 
@@ -314,10 +288,6 @@
             color: #666;
             font-size: 14px;
         }
-
-        .summary-card.half-day .number {
-            color: #ff9800;
-        }
     </style>
 </head>
 <body>
@@ -346,43 +316,16 @@
                     </svg>
                     <span id="locationText">Location not available</span>
                 </p>
-                <div class="auto-logout-notice">
-                    ⏰ Auto logout at 6:30 PM daily
-                </div>
-                <div class="half-day-notice">
-                    📅 Half Day Rules: Login after 11:30 AM = Half Day | Logout before 4:30 PM = Half Day
-                </div>
             </div>
         </div>
 
-
-
-        <!-- <div>
-            <h1>company name</h1>
-            <select name="" id="">
-                <option value="">MAP SYSTEM</option>
-                <option value="">CHERISH ACCESSIBILITY</option>
-                <option value="">IMPELSYS</option>
-                <option value="">TRANSCEND SOLUTION</option>
-                <option value="">APEXCOVANTAGE</option>
-                <option value="">DIGITAL SOLUTION</option>
-                <option value="">SAKSHAN TRUST</option>
-                <option value="">DIGITRA SOLUTION</option>
-
-                
-                <option value="">SAKSCHAM TRUST</option>
-                <option value="">simonnnsons</option>
-                <option value="">newgen e_pub</option>
-                <option value="">magicEDtech</option>
-            </select>
-        </div> -->
         <div class="clock-section">
             <h3>Clock In / Clock Out</h3>
             <div class="date-display" id="currentDate">Loading...</div>
             <div class="time-display" id="currentTime">00:00:00</div>
             <div class="clock-buttons">
-                <button class="btn btn-in" id="clockInBtn" onclick="clockIn()" disabled>Auto Clock In Active</button>
-                <button class="btn btn-out" id="clockOutBtn" onclick="clockOut()">Clock Out</button>
+                <button class="btn btn-in" id="clockInBtn" onclick="clockIn()">Clock In</button>
+                <button class="btn btn-out" id="clockOutBtn" onclick="clockOut()" disabled>Clock Out</button>
             </div>
         </div>
 
@@ -404,7 +347,6 @@
                 <div class="status-item">
                     <label>Status</label>
                     <div class="value" id="todayStatus">Not Clocked In</div>
-                    <div id="halfDayBadge"></div>
                 </div>
             </div>
         </div>
@@ -416,11 +358,7 @@
             </div>
             <div class="summary-card">
                 <div class="number" id="presentDays">0</div>
-                <div class="label">Full Days</div>
-            </div>
-            <div class="summary-card half-day">
-                <div class="number" id="halfDays">0</div>
-                <div class="label">Half Days</div>
+                <div class="label">Present Days</div>
             </div>
             <div class="summary-card">
                 <div class="number" id="absentDays">0</div>
@@ -441,47 +379,18 @@
                         <th>Clock In</th>
                         <th>Clock Out</th>
                         <th>Work Hours</th>
-                        <th>Day Type</th>
                         <th>Status</th>
                     </tr>
                 </thead>
                 <tbody id="attendanceBody">
+                    <!-- Attendance records will be inserted here -->
                 </tbody>
             </table>
         </div>
     </div>
 
     <script>
-
-
-
-
-
-
-
-////////////////////////////////////////////////////////////////////////////////////////////
-/* 🔹 NEW: Store data employee-wise */
-let allAttendanceData = JSON.parse(localStorage.getItem("allAttendanceData")) || {};
-
-const employeeId = localStorage.getItem("loggedInEmployeeId") || "DEFAULT_EMP";
-
-/* 🔹 If employee not exists, create fresh record */
-if (!allAttendanceData[employeeId]) {
-    allAttendanceData[employeeId] = {
-        employee: {
-            name: employeeId,
-            photo: null,
-            location: null
-        },
-        currentSession: null,
-        records: []
-    };
-}
-
-
-
-
-        
+        // Get attendance data from localStorage or initialize
         let attendanceData = JSON.parse(localStorage.getItem('attendanceData')) || {
             employee: {
                 name: 'Employee',
@@ -492,8 +401,7 @@ if (!allAttendanceData[employeeId]) {
             records: []
         };
 
-        let workHourTimer = null;
-
+        // Load employee photo and location from localStorage
         window.onload = function() {
             loadEmployeeProfile();
             updateClock();
@@ -501,19 +409,13 @@ if (!allAttendanceData[employeeId]) {
             loadTodayStatus();
             updateAttendanceTable();
             updateSummary();
-            
-            checkAutoLogout();
-            setInterval(checkAutoLogout, 60000);
         };
 
         function loadEmployeeProfile() {
-            const employeeId = localStorage.getItem("loggedInEmployeeId");
-            if (employeeId) {
-                document.getElementById("empName").textContent = employeeId;
-                attendanceData.employee.name = employeeId;
-            }
-
             const photo = localStorage.getItem("employeePhoto");
+            const locationDetails = localStorage.getItem("employeeLocationDetails");
+            
+            // Load photo
             if (photo) {
                 const img = document.createElement("img");
                 img.src = photo;
@@ -523,7 +425,7 @@ if (!allAttendanceData[employeeId]) {
                 attendanceData.employee.photo = photo;
             }
 
-            const locationDetails = localStorage.getItem("employeeLocationDetails");
+            // Load location
             if (locationDetails) {
                 try {
                     const locData = JSON.parse(locationDetails);
@@ -553,87 +455,6 @@ if (!allAttendanceData[employeeId]) {
             document.getElementById('currentDate').textContent = date;
         }
 
-        function checkAutoLogout() {
-            const now = new Date();
-            const hours = now.getHours();
-            const minutes = now.getMinutes();
-            
-            if (hours === 18 && minutes === 30) {
-                if (attendanceData.currentSession && !attendanceData.currentSession.clockOut) {
-                    autoClockOut();
-                }
-            }
-        }
-
-        function determineHalfDay(clockInTime, clockOutTime) {
-            const clockIn = new Date(clockInTime);
-            const clockOut = clockOutTime ? new Date(clockOutTime) : null;
-            
-            const clockInHour = clockIn.getHours();
-            const clockInMinute = clockIn.getMinutes();
-            
-            // Check if login is after 11:30 AM
-            const lateLogin = (clockInHour > 11) || (clockInHour === 11 && clockInMinute >= 30);
-            
-            // Check if logout is before 4:30 PM
-            let earlyLogout = false;
-            if (clockOut) {
-                const clockOutHour = clockOut.getHours();
-                const clockOutMinute = clockOut.getMinutes();
-                earlyLogout = (clockOutHour < 16) || (clockOutHour === 16 && clockOutMinute < 30);
-            }
-            
-            return {
-                isHalfDay: lateLogin || earlyLogout,
-                reason: lateLogin ? 'Late Login (After 11:30 AM)' : 
-                       earlyLogout ? 'Early Logout (Before 4:30 PM)' : 
-                       null
-            };
-        }
-
-        function autoClockOut() {
-            if (!attendanceData.currentSession) return;
-
-            const now = new Date();
-            const clockInTime = new Date(attendanceData.currentSession.clockInFull);
-            
-            attendanceData.currentSession.clockOut = now.toLocaleTimeString('en-US', { hour12: false });
-            attendanceData.currentSession.clockOutFull = now.toISOString();
-            attendanceData.currentSession.workHours = calculateWorkHours(clockInTime, now);
-            attendanceData.currentSession.autoLogout = true;
-            
-            const halfDayCheck = determineHalfDay(attendanceData.currentSession.clockInFull, attendanceData.currentSession.clockOutFull);
-            attendanceData.currentSession.isHalfDay = halfDayCheck.isHalfDay;
-            attendanceData.currentSession.halfDayReason = halfDayCheck.reason;
-
-            const today = new Date().toLocaleDateString('en-GB');
-            const recordIndex = attendanceData.records.findIndex(r => r.date === today);
-            if (recordIndex !== -1) {
-                attendanceData.records[recordIndex] = {...attendanceData.currentSession};
-            }
-
-            saveAttendanceData();
-
-            document.getElementById('clockInBtn').disabled = true;
-            document.getElementById('clockOutBtn').disabled = true;
-            document.getElementById('todayClockOut').textContent = attendanceData.currentSession.clockOut + " (Auto)";
-            document.getElementById('todayHours').textContent = attendanceData.currentSession.workHours;
-            document.getElementById('todayStatus').textContent = 'Auto Logged Out';
-            document.getElementById('todayStatus').style.color = '#ff9800';
-            
-            updateHalfDayBadge(attendanceData.currentSession.isHalfDay, attendanceData.currentSession.halfDayReason);
-
-            if (workHourTimer) {
-                clearInterval(workHourTimer);
-            }
-
-            attendanceData.currentSession = null;
-            updateAttendanceTable();
-            updateSummary();
-
-            alert("You have been automatically logged out at 6:30 PM. Have a great evening!");
-        }
-
         function loadTodayStatus() {
             const today = new Date().toLocaleDateString('en-GB');
             const todayRecord = attendanceData.records.find(r => r.date === today);
@@ -641,41 +462,20 @@ if (!allAttendanceData[employeeId]) {
             if (todayRecord) {
                 document.getElementById('todayClockIn').textContent = todayRecord.clockIn;
                 if (todayRecord.clockOut) {
-                    const clockOutText = todayRecord.autoLogout ? 
-                        todayRecord.clockOut + " (Auto)" : 
-                        todayRecord.clockOut;
-                    document.getElementById('todayClockOut').textContent = clockOutText;
+                    document.getElementById('todayClockOut').textContent = todayRecord.clockOut;
                     document.getElementById('todayHours').textContent = todayRecord.workHours;
-                    document.getElementById('todayStatus').textContent = todayRecord.autoLogout ? 
-                        'Auto Logged Out' : 'Completed';
-                    document.getElementById('todayStatus').style.color = todayRecord.autoLogout ? 
-                        '#ff9800' : '#3f51b5';
-                    updateHalfDayBadge(todayRecord.isHalfDay, todayRecord.halfDayReason);
+                    document.getElementById('todayStatus').textContent = 'Completed';
+                    document.getElementById('todayStatus').style.color = '#3f51b5';
                     document.getElementById('clockInBtn').disabled = true;
                     document.getElementById('clockOutBtn').disabled = true;
                 } else {
                     document.getElementById('todayStatus').textContent = 'Working';
                     document.getElementById('todayStatus').style.color = '#4caf50';
-                    
-                    const halfDayCheck = determineHalfDay(todayRecord.clockInFull, null);
-                    if (halfDayCheck.isHalfDay) {
-                        updateHalfDayBadge(true, halfDayCheck.reason);
-                    }
-                    
                     document.getElementById('clockInBtn').disabled = true;
                     document.getElementById('clockOutBtn').disabled = false;
                     attendanceData.currentSession = todayRecord;
                     startWorkHourTimer();
                 }
-            }
-        }
-
-        function updateHalfDayBadge(isHalfDay, reason) {
-            const badge = document.getElementById('halfDayBadge');
-            if (isHalfDay) {
-                badge.innerHTML = `<div class="half-day-badge">Half Day${reason ? ': ' + reason : ''}</div>`;
-            } else {
-                badge.innerHTML = '';
             }
         }
 
@@ -697,11 +497,6 @@ if (!allAttendanceData[employeeId]) {
             document.getElementById('todayClockIn').textContent = record.clockIn;
             document.getElementById('todayStatus').textContent = 'Working';
             document.getElementById('todayStatus').style.color = '#4caf50';
-            
-            const halfDayCheck = determineHalfDay(record.clockInFull, null);
-            if (halfDayCheck.isHalfDay) {
-                updateHalfDayBadge(true, halfDayCheck.reason);
-            }
 
             startWorkHourTimer();
             updateAttendanceTable();
@@ -716,12 +511,8 @@ if (!allAttendanceData[employeeId]) {
             attendanceData.currentSession.clockOut = now.toLocaleTimeString('en-US', { hour12: false });
             attendanceData.currentSession.clockOutFull = now.toISOString();
             attendanceData.currentSession.workHours = calculateWorkHours(clockInTime, now);
-            attendanceData.currentSession.autoLogout = false;
-            
-            const halfDayCheck = determineHalfDay(attendanceData.currentSession.clockInFull, attendanceData.currentSession.clockOutFull);
-            attendanceData.currentSession.isHalfDay = halfDayCheck.isHalfDay;
-            attendanceData.currentSession.halfDayReason = halfDayCheck.reason;
 
+            // Update the record in the array
             const today = new Date().toLocaleDateString('en-GB');
             const recordIndex = attendanceData.records.findIndex(r => r.date === today);
             if (recordIndex !== -1) {
@@ -736,12 +527,6 @@ if (!allAttendanceData[employeeId]) {
             document.getElementById('todayHours').textContent = attendanceData.currentSession.workHours;
             document.getElementById('todayStatus').textContent = 'Completed';
             document.getElementById('todayStatus').style.color = '#3f51b5';
-            
-            updateHalfDayBadge(attendanceData.currentSession.isHalfDay, attendanceData.currentSession.halfDayReason);
-
-            if (workHourTimer) {
-                clearInterval(workHourTimer);
-            }
 
             attendanceData.currentSession = null;
             updateAttendanceTable();
@@ -756,23 +541,13 @@ if (!allAttendanceData[employeeId]) {
         }
 
         function startWorkHourTimer() {
-            if (workHourTimer) {
-                clearInterval(workHourTimer);
-            }
-            
-            workHourTimer = setInterval(() => {
+            setInterval(() => {
                 if (attendanceData.currentSession && attendanceData.currentSession.clockInFull) {
                     const clockInTime = new Date(attendanceData.currentSession.clockInFull);
                     const workTime = calculateWorkHours(clockInTime, new Date());
                     document.getElementById('todayHours').textContent = workTime;
                 }
-            }, 60000);
-            
-            if (attendanceData.currentSession && attendanceData.currentSession.clockInFull) {
-                const clockInTime = new Date(attendanceData.currentSession.clockInFull);
-                const workTime = calculateWorkHours(clockInTime, new Date());
-                document.getElementById('todayHours').textContent = workTime;
-            }
+            }, 60000); // Update every minute
         }
 
         function updateAttendanceTable() {
@@ -781,35 +556,19 @@ if (!allAttendanceData[employeeId]) {
 
             attendanceData.records.forEach(record => {
                 const row = tbody.insertRow();
-                const clockOutText = record.clockOut ? 
-                    (record.autoLogout ? record.clockOut + ' (Auto)' : record.clockOut) : 
-                    '--:--';
-                
-                const dayType = record.isHalfDay ? 'Half Day' : 'Full Day';
-                const dayTypeClass = record.isHalfDay ? 'status-half-day' : 'status-present';
-                
-                const statusText = record.clockOut ? 
-                    (record.autoLogout ? 'Auto Logout' : 'Present') : 
-                    'In Progress';
-                const statusClass = record.autoLogout ? 'status-auto-logout' : 
-                    (record.clockOut ? 'status-present' : '');
-                
                 row.innerHTML = `
                     <td>${record.date}</td>
                     <td>${record.clockIn}</td>
-                    <td>${clockOutText}</td>
+                    <td>${record.clockOut || '--:--'}</td>
                     <td>${record.workHours || 'In Progress'}</td>
-                    <td class="${dayTypeClass}">${dayType}${record.halfDayReason ? '<br><small>' + record.halfDayReason + '</small>' : ''}</td>
-                    <td class="${statusClass}">${statusText}</td>
+                    <td class="${record.clockOut ? 'status-present' : ''}">${record.clockOut ? 'Present' : 'In Progress'}</td>
                 `;
             });
         }
 
         function updateSummary() {
             const totalDays = attendanceData.records.length;
-            const completedRecords = attendenceData.records.filter(r => r.clockOut);
-            const halfDays = completedRecords.filter(r => r.isHalfDay).length;
-            const fullDays = completedRecords.filter(r => !r.isHalfDay).length;
+            const presentDays = attendanceData.records.filter(r => r.clockOut).length;
             const absentDays = 0;
 
             let totalMinutes = 0;
@@ -825,8 +584,7 @@ if (!allAttendanceData[employeeId]) {
             const totalHours = Math.floor(totalMinutes / 60);
 
             document.getElementById('totalDays').textContent = totalDays;
-            document.getElementById('presentDays').textContent = fullDays;
-            document.getElementById('halfDays').textContent = halfDays;
+            document.getElementById('presentDays').textContent = presentDays;
             document.getElementById('absentDays').textContent = absentDays;
             document.getElementById('totalHours').textContent = totalHours + 'h';
         }
